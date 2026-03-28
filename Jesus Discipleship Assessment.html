@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jesus Disciple Profile Assessment | ACC</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #244a7c;
+      --accent-soft: #edf3fb;
+      --good: #1f7a4c;
+      --warn: #9a6700;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 18px 14px 42px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229,231,235,0.9);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 24px 20px 18px;
+      background: linear-gradient(135deg, #f8fbff 0%, #eef4fb 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1, h2, h3, h4 { margin: 0; }
+    h1 { font-size: 1.65rem; margin-bottom: 8px; }
+    h2 { font-size: 1.18rem; margin-bottom: 12px; }
+    h3 { font-size: 1rem; margin-bottom: 8px; }
+    h4 { font-size: 0.96rem; margin-bottom: 8px; }
+
+    .muted { color: var(--muted); }
+    .small { font-size: 0.92rem; }
+    .tiny { font-size: 0.84rem; }
+
+    .toolbar, .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .chip, .btn {
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #cfe0f4;
+      font-weight: 700;
+    }
+
+    .content { padding: 20px; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    .intro-box, .status-box, .panel, .question-card, .reflection-box, .dim-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+    }
+
+    .intro-box, .status-box, .panel, .reflection-box { padding: 16px; }
+    .question-card { padding: 18px; }
+
+    .meta-grid, .summary-grid, .dim-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
+    .summary-grid { grid-template-columns: 1.1fr 0.9fr; margin-top: 16px; }
+    .dim-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+
+    .meta-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 13px;
+      font-size: 16px;
+      border: 1px solid #d6dae1;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    .progress-wrap { margin-bottom: 18px; }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #edf1f6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8cb4e8 0%, #244a7c 100%);
+      transition: width 0.25s ease;
+    }
+
+    .category-badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      line-height: 1.5;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .scale-guide, .options {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .scale-guide {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .option-btn {
+      min-height: 64px;
+      border-radius: 16px;
+      border: 1px solid #d9e0e8;
+      background: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .option-btn.selected, .option-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .nav-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .nav-row .btn { flex: 1; border-radius: 14px; }
+
+    .inline-code {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eef4fb;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      word-break: break-all;
+    }
+
+    .dim-card {
+      padding: 12px;
+      background: #fbfcfe;
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #edf1f6;
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #9ec3f0 0%, #2f5f97 100%);
+    }
+
+    .pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #eef7f0;
+      color: var(--good);
+    }
+
+    .pill.warn { background: #fff6e7; color: var(--warn); }
+
+    .footer-note {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    ul { padding-left: 18px; margin: 8px 0 0 0; }
+    li { margin: 4px 0; }
+
+    @media (max-width: 760px) {
+      .meta-grid, .summary-grid, .dim-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.42rem; }
+      .question-text { font-size: 1.02rem; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 10px 8px 28px; }
+      .hero, .content { padding: 16px; }
+      .toolbar, .actions, .nav-row { display: grid; grid-template-columns: 1fr; }
+      .chip, .btn { width: 100%; text-align: center; }
+      .option-btn { min-height: 58px; font-size: 1rem; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .toolbar, .actions, .nav-row, .no-print { display: none !important; }
+      .card { box-shadow: none; border: none; }
+      .section { display: none !important; }
+      .section.printable { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="hero">
+        <h1 id="titleMain"></h1>
+        <div class="muted small" id="titleSub"></div>
+        <div class="toolbar no-print">
+          <button class="chip" id="langAutoBtn" onclick="setLanguage('auto')"></button>
+          <button class="chip" id="langZhBtn" onclick="setLanguage('zh')">中文</button>
+          <button class="chip" id="langEnBtn" onclick="setLanguage('en')">English</button>
+          <button class="btn" id="restartTopBtn" onclick="restartAssessment()"></button>
+        </div>
+        <div class="tiny muted" style="margin-top:10px;" id="orgLine"></div>
+      </div>
+
+      <div class="content">
+        <section id="introSection" class="section active">
+          <h2 id="introHeading"></h2>
+          <div class="intro-box">
+            <div id="introBody"></div>
+            <div class="footer-note tiny" id="introNote"></div>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <label for="userName" id="labelName"></label>
+              <input id="userName" type="text" />
+            </div>
+            <div class="meta-item">
+              <label for="assessmentMode" id="labelMode"></label>
+              <select id="assessmentMode">
+                <option value="personal"></option>
+                <option value="smallgroup"></option>
+                <option value="training"></option>
+              </select>
+            </div>
+            <div class="meta-item">
+              <label for="groupCode" id="labelGroupCode"></label>
+              <input id="groupCode" type="text" />
+            </div>
+            <div class="meta-item">
+              <label for="saveConsent" id="labelConsent"></label>
+              <select id="saveConsent">
+                <option value="yes"></option>
+                <option value="no"></option>
+              </select>
+            </div>
+            <div class="meta-item">
+              <label for="notes" id="labelNotes"></label>
+              <textarea id="notes"></textarea>
+            </div>
+            <div class="meta-item">
+              <label id="labelStructure"></label>
+              <div class="tiny muted" id="structureText"></div>
+            </div>
+          </div>
+
+          <div class="actions no-print">
+            <button class="btn primary" id="startBtn" onclick="startAssessment()"></button>
+          </div>
+        </section>
+
+        <section id="quizSection" class="section">
+          <div class="progress-wrap">
+            <div class="progress-text">
+              <span id="progressLabel"></span>
+              <span id="progressCategory"></span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          </div>
+
+          <div class="question-card">
+            <div class="category-badge" id="questionCategory"></div>
+            <div class="question-text" id="questionText"></div>
+            <div class="scale-guide" id="scaleGuide"></div>
+            <div class="options" id="optionsBox"></div>
+            <div class="nav-row no-print">
+              <button class="btn" id="prevBtn" onclick="prevQuestion()"></button>
+              <button class="btn primary" id="nextBtn" onclick="nextQuestion()"></button>
+            </div>
+          </div>
+        </section>
+
+        <section id="resultSection" class="section printable">
+          <h2 id="resultHeading"></h2>
+          <div class="summary-grid">
+            <div class="panel">
+              <canvas id="radarChart"></canvas>
+              <div class="footer-note small" id="resultSummaryText"></div>
+            </div>
+            <div class="panel">
+              <h3 id="dimensionTitle"></h3>
+              <div class="dim-grid" id="dimensionList"></div>
+            </div>
+          </div>
+
+          <div class="summary-grid">
+            <div class="panel">
+              <h3 id="reflectiveTitle"></h3>
+              <div id="reflectiveQuestions"></div>
+            </div>
+            <div class="panel">
+              <h3 id="responseTitle"></h3>
+              <div id="responseContent"></div>
+            </div>
+          </div>
+
+          <div class="reflection-box" style="margin-top:16px;">
+            <h3 id="writtenTitle"></h3>
+            <div id="writtenReflection"></div>
+          </div>
+
+          <div class="status-box" id="shareBox"></div>
+
+          <div class="actions no-print">
+            <button class="btn primary" id="printBtn" onclick="window.print()"></button>
+            <button class="btn" id="copyLinkBtn" onclick="copyShareLink()"></button>
+            <button class="btn" id="restartBtn" onclick="restartAssessment()"></button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      zh: {
+        htmlLang: 'zh-CN',
+        titleMain: 'Jesus Disciple Profile Assessment',
+        titleSub: '根据 Rev. Michael Liu 的原始门徒画像评估流程制作的正式网页版，保留 Being / Doing 双轨、10 个行为、50 个题目、轮盘图与反思问题。',
+        orgLine: 'Austin Chinese Church · 华语堂 · Jesus Disciple Pathway',
+        auto: '自动',
+        restart: '重新开始',
+        introHeading: '开始之前',
+        introBody: '本评估帮助基督徒诚实反思自己在“Being（生命内在）”与“Doing（服事影响）”两个轨道上的成长。请按你目前真实状态作答，而不是按你理想中的样子作答。',
+        introNote: '评分说明：1 = 从不 / Never，2 = 很少 / Seldom，3 = 有时 / Occasionally，4 = 经常 / Frequent，5 = 总是 / Always。',
+        labelName: '姓名 / Name',
+        labelMode: '评估模式',
+        labelGroupCode: '小组 / 课程代号',
+        labelConsent: '数据记录',
+        labelNotes: '简短备注',
+        labelStructure: '评估结构',
+        structureText: '10 个行为 × 每项 5 题 = 50 题。完成后自动生成门徒画像轮盘图、双轨摘要与反思问题。',
+        placeholderName: '可选',
+        placeholderGroup: '可选，例如：Spring2026-SG1',
+        placeholderNotes: '例如：受洗前评估、小组同工训练、门训阶段回顾……',
+        startBtn: '开始评估',
+        prevBtn: '上一题',
+        nextBtn: '下一题',
+        finishBtn: '查看结果',
+        resultHeading: '你的门徒画像结果',
+        dimensionTitle: '10 个行为总览',
+        reflectiveTitle: '原版反思问题',
+        responseTitle: '评估回应建议',
+        writtenTitle: '文字总结',
+        printBtn: '打印 / 导出 PDF',
+        copyLinkBtn: '复制分享链接',
+        shareReady: '这是你的分享链接：',
+        shareCopied: '分享链接已复制到剪贴板。',
+        shareHint: '此链接会保留本次结果快照，可分享给组长、门训同工或本人后续跟进。',
+        shareNoData: '完成评估后会在这里生成分享链接。',
+        saveSkipped: '你选择了仅本机查看，因此结果不会上传。',
+        saveDisabled: '尚未连接 Google Sheet。请先填入 Google Apps Script Web App URL。',
+        saveSuccess: '结果已成功保存到 Google Sheet。',
+        saveFailed: '结果未能自动保存，请检查 Google Apps Script 设置。',
+        sharedMode: '分享结果模式',
+        sharedHint: '此页面由结果快照生成，可继续打印或再次分享。',
+        viewingShared: '你正在查看一个已分享的评估结果。',
+        progress: (a, b) => `问题 ${a} / ${b}`,
+        resultSummary: (strongest, weakest, being, doing) => `整体来看，你当前较明显的强项在 ${strongest}，较需要留意的领域在 ${weakest}。Being 平均分为 ${being.toFixed(1)}，Doing 平均分为 ${doing.toFixed(1)}。`,
+        modes: { personal: '个人评估', smallgroup: '小组使用', training: '同工/门训训练' },
+        consent: { yes: '同意保存结果以便教会跟进', no: '仅本机查看，不上传' },
+        tagStrong: '相对较强',
+        tagGrowth: '值得关注',
+        scoreUnit: '/ 25',
+        trackBeing: 'Being 生命内在',
+        trackDoing: 'Doing 服事影响',
+        wheelHint: '轮盘图显示 10 个行为的总分（每项满分 25）。外圈越饱满，代表该维度目前较为稳健。',
+        writtenIntro: '这份门徒画像并不是为了贴标签，而是帮助你更准确地看见神正在塑造你的哪些部分，以及哪些领域需要更有意识地回应。',
+        writtenClosing: '建议你从最低的一项中选出一个最具体、可执行的改变目标，并在未来两周内与属灵同伴一同跟进。',
+        reflectionQs: [
+          '关于 Being 与 Doing 这十个行为，哪些对你最有帮助？你还想补充什么？',
+          '每个行为下面的五个陈述中，哪些还不够完整？你想补充哪些关键指标？',
+          '根据你这次完成评估的观察与经验，你对这个评估整体有什么建议？',
+          '完成门徒画像轮盘图后，你有什么反思？什么最让你惊讶？你得到什么洞见？',
+          '轮盘图中哪些领域阴影最多？哪些最少？你具体的改进计划是什么？'
+        ],
+        responseTemplate: (weakest, strongest, weakestStep, strongestNote) => `
+          <p><strong>建议先留意：</strong>${weakest}</p>
+          <p>${weakestStep}</p>
+          <p><strong>感恩与善用：</strong>${strongest}</p>
+          <p>${strongestNote}</p>
+          <ul>
+            <li>为最低的 1–2 个维度祷告，并写下实际行动。</li>
+            <li>邀请一位属灵同伴、组长或门训者在未来两周与你同行。</li>
+            <li>完成原版第 7 页的反思问题，作为后续跟进依据。</li>
+          </ul>
+        `,
+        scales: ['1<br>从不', '2<br>很少', '3<br>有时', '4<br>经常', '5<br>总是']
+      },
+      en: {
+        htmlLang: 'en',
+        titleMain: 'Jesus Disciple Profile Assessment',
+        titleSub: 'Official web version based on Rev. Michael Liu’s original disciple profile process, preserving the Being / Doing framework, 10 behaviors, 50 questions, wheel chart, and reflection prompts.',
+        orgLine: 'Austin Chinese Church · Mandarin Congregation · Jesus Disciple Pathway',
+        auto: 'Auto',
+        restart: 'Start Over',
+        introHeading: 'Before You Begin',
+        introBody: 'This assessment helps Christ-followers reflect honestly on growth along the two tracks of Being and Doing. Answer according to your present reality, not your ideal self.',
+        introNote: 'Scale: 1 = Never, 2 = Seldom, 3 = Occasionally, 4 = Frequent, 5 = Always.',
+        labelName: 'Name',
+        labelMode: 'Assessment Mode',
+        labelGroupCode: 'Group / Course Code',
+        labelConsent: 'Data Storage',
+        labelNotes: 'Notes',
+        labelStructure: 'Assessment Structure',
+        structureText: '10 behaviors × 5 items each = 50 questions. The result includes a disciple profile wheel, two-track summary, and reflection prompts.',
+        placeholderName: 'Optional',
+        placeholderGroup: 'Optional, e.g. Spring2026-SG1',
+        placeholderNotes: 'For example: pre-baptism review, small-group leader training, discipleship phase review...',
+        startBtn: 'Begin Assessment',
+        prevBtn: 'Previous',
+        nextBtn: 'Next',
+        finishBtn: 'View Results',
+        resultHeading: 'Your Disciple Profile Results',
+        dimensionTitle: 'Overview of the 10 Behaviors',
+        reflectiveTitle: 'Original Reflection Questions',
+        responseTitle: 'Suggested Response',
+        writtenTitle: 'Written Summary',
+        printBtn: 'Print / Export PDF',
+        copyLinkBtn: 'Copy Share Link',
+        shareReady: 'Your share link:',
+        shareCopied: 'Share link copied to clipboard.',
+        shareHint: 'This link preserves a snapshot of the result and can be shared with a leader, coach, or participant for follow-up.',
+        shareNoData: 'A share link will appear here after the assessment is completed.',
+        saveSkipped: 'You chose local-only mode, so the results were not uploaded.',
+        saveDisabled: 'Google Sheet is not connected yet. Please paste your Google Apps Script Web App URL first.',
+        saveSuccess: 'Results were successfully saved to Google Sheet.',
+        saveFailed: 'Results could not be saved automatically. Please check your Google Apps Script setup.',
+        sharedMode: 'Shared Result Mode',
+        sharedHint: 'This page was generated from a shared snapshot and can still be printed or re-shared.',
+        viewingShared: 'You are viewing a shared assessment result.',
+        progress: (a, b) => `Question ${a} / ${b}`,
+        resultSummary: (strongest, weakest, being, doing) => `Overall, your clearest strength appears in ${strongest}, while ${weakest} deserves added attention. Your Being average is ${being.toFixed(1)}, and your Doing average is ${doing.toFixed(1)}.`,
+        modes: { personal: 'Personal', smallgroup: 'Small Group', training: 'Training / Leadership' },
+        consent: { yes: 'Allow church follow-up and save results', no: 'View locally only, do not upload' },
+        tagStrong: 'Relatively Strong',
+        tagGrowth: 'Needs Attention',
+        scoreUnit: '/ 25',
+        trackBeing: 'Being Track',
+        trackDoing: 'Doing Track',
+        wheelHint: 'The wheel chart displays total scores for the 10 behaviors (maximum 25 each). A fuller outer shape suggests greater present strength in that area.',
+        writtenIntro: 'This disciple profile is not meant to label you, but to help you see more clearly where God is shaping you and where more intentional response may be needed.',
+        writtenClosing: 'Choose one concrete goal from your lowest area and follow up with a spiritual companion within the next two weeks.',
+        reflectionQs: [
+          'Regarding the ten behaviors related to the two tracks of being and doing, what has been most helpful and what would you add?',
+          'Among the five statements under each behavior, what seems incomplete and what else would you add as a key indicator?',
+          'From your observation and experience with this assessment, what is your overall recommendation?',
+          'After completing the Disciple Profile Wheel, what are your reflections? What surprised you and what insight did you gain?',
+          'Which areas of the wheel show the most shading? Which the least? What is your specific plan for improvement?'
+        ],
+        responseTemplate: (weakest, strongest, weakestStep, strongestNote) => `
+          <p><strong>Primary area to notice:</strong> ${weakest}</p>
+          <p>${weakestStep}</p>
+          <p><strong>Give thanks and steward well:</strong> ${strongest}</p>
+          <p>${strongestNote}</p>
+          <ul>
+            <li>Pray over the lowest one or two dimensions and write down concrete next steps.</li>
+            <li>Invite a leader, coach, or spiritual friend to walk with you over the next two weeks.</li>
+            <li>Use the original page-7 reflection questions as follow-up prompts.</li>
+          </ul>
+        `,
+        scales: ['1<br>Never', '2<br>Seldom', '3<br>Occasionally', '4<br>Frequent', '5<br>Always']
+      }
+    };
+
+    const behaviorInfo = {
+      identity: {
+        track: 'being',
+        zh: 'Identity',
+        en: 'Identity',
+        helpZh: '回到神无条件的爱、接纳、医治与赦免中，重新确认自己在基督里的身份。',
+        helpEn: 'Return to God’s unconditional love, acceptance, healing, and forgiveness, and reaffirm your identity in Christ.',
+        strengthZh: '若此项较高，表示你较容易从神的恩典出发，而不是从表现或自我否定出发。',
+        strengthEn: 'If this area is strong, you likely begin from grace rather than performance or self-condemnation.'
+      },
+      holiness: {
+        track: 'being',
+        zh: 'Holiness',
+        en: 'Holiness',
+        helpZh: '留意悔改、分别为圣、圣灵果子与生活中的纯净度，让生命越来越像基督。',
+        helpEn: 'Attend to repentance, consecration, the fruit of the Spirit, and purity of life so that your life increasingly reflects Christ.',
+        strengthZh: '若此项较高，表示你在品格与圣洁追求上已有稳定根基。',
+        strengthEn: 'If this area is strong, you likely have a stable foundation in character formation and holiness.'
+      },
+      habit: {
+        track: 'being',
+        zh: 'Habit',
+        en: 'Habit',
+        helpZh: '建立安静、默想、安息、留白与不匆忙的节奏，让与主同行不是偶发，而是习惯。',
+        helpEn: 'Build rhythms of quiet, meditation, sabbath, margin, and unhurried living so that life with God becomes habitual, not occasional.',
+        strengthZh: '若此项较高，表示你较懂得用属灵节奏来保守更新与亲近主。',
+        strengthEn: 'If this area is strong, you likely know how to protect renewal and intimacy through spiritual rhythms.'
+      },
+      posture: {
+        track: 'being',
+        zh: 'Posture',
+        en: 'Posture',
+        helpZh: '学习忠心、谦卑、受教与降服，让服事不是自我推进，而是顺服主。',
+        helpEn: 'Cultivate faithfulness, humility, teachability, and surrender so that ministry flows from submission, not self-promotion.',
+        strengthZh: '若此项较高，表示你较能以谦卑与忠心的姿态回应神与他人。',
+        strengthEn: 'If this area is strong, you likely respond to God and others with humility and faithfulness.'
+      },
+      calling: {
+        track: 'being',
+        zh: 'Calling',
+        en: 'Calling',
+        helpZh: '持续分辨神动态的呼召，在人生阶段、环境与圣灵引导中学习聆听。',
+        helpEn: 'Continue discerning God’s dynamic call through stages of life, circumstances, and the Spirit’s leading.',
+        strengthZh: '若此项较高，表示你对神带领与人生方向较有觉察。',
+        strengthEn: 'If this area is strong, you likely have growing awareness of God’s leading and life direction.'
+      },
+      witnessing: {
+        track: 'doing',
+        zh: 'Witnessing',
+        en: 'Witnessing',
+        helpZh: '在生活中更主动活出并分享福音，包括见证、祷告、邀请与建立关系。',
+        helpEn: 'Become more intentional in living out and sharing the gospel through testimony, prayer, invitation, and relationship-building.',
+        strengthZh: '若此项较高，表示你较能将福音自然带入真实生活与关系之中。',
+        strengthEn: 'If this area is strong, you likely bring the gospel naturally into real life and relationships.'
+      },
+      stewarding: {
+        track: 'doing',
+        zh: 'Stewarding',
+        en: 'Stewarding',
+        helpZh: '更有意识地认识并管理神所赐的恩赐、能力、时间、财务与热情。',
+        helpEn: 'Become more intentional in understanding and managing the gifts, abilities, time, finances, and passions God has entrusted to you.',
+        strengthZh: '若此项较高，表示你较懂得把资源与恩赐转化为神国的托付。',
+        strengthEn: 'If this area is strong, you likely steward your resources and gifts well for God’s kingdom.'
+      },
+      roles: {
+        track: 'doing',
+        zh: 'Roles',
+        en: 'Roles',
+        helpZh: '思想你在教会、家庭与职场中的独特角色，并勇敢承担责任与风险。',
+        helpEn: 'Reflect on your unique role in church, family, and vocation, and step into responsibility with courage.',
+        strengthZh: '若此项较高，表示你对自己独特贡献与承担责任有较清楚认识。',
+        strengthEn: 'If this area is strong, you likely understand your unique contribution and accept responsibility with clarity.'
+      },
+      community: {
+        track: 'doing',
+        zh: 'Community',
+        en: 'Community',
+        helpZh: '更深入参与群体，培养归属感、真实性、脆弱分享与彼此守望。',
+        helpEn: 'Engage more deeply in community by cultivating belonging, authenticity, vulnerability, and mutual accountability.',
+        strengthZh: '若此项较高，表示你能在群体中建立真实关系，也愿意被建造。',
+        strengthEn: 'If this area is strong, you likely build authentic relationships in community and allow yourself to be formed there.'
+      },
+      empowering: {
+        track: 'doing',
+        zh: 'Empowering',
+        en: 'Empowering',
+        helpZh: '学习陪伴、教导、辅导与门训别人，帮助他们发现潜能并迈向成熟。',
+        helpEn: 'Learn to accompany, teach, mentor, and disciple others so they may discover their potential and grow toward maturity.',
+        strengthZh: '若此项较高，表示你已开始把焦点从自己转向成全别人。',
+        strengthEn: 'If this area is strong, you are likely moving from self-focus toward empowering others.'
+      }
+    };
+
+    const questions = [
+      { id: 1, behavior: 'identity', zh: '在我生命最深处，我感受到神的爱与接纳。', en: 'In the deepest places of my life, I feel God’s love and acceptance.' },
+      { id: 2, behavior: 'identity', zh: '我信靠神而不伪装，也常常把真实的自己向神敞开。', en: 'I trust God without pretense and often share everything about myself with God.' },
+      { id: 3, behavior: 'identity', zh: '我常常在主里有安全感，并拥抱祂为父。', en: 'I often feel secure in the Lord and embrace Him as Father.' },
+      { id: 4, behavior: 'identity', zh: '因着神无条件的爱与赦免，我知道自己在祂眼中宝贵且有价值。', en: 'I am precious and significant in God’s eyes because of His unconditional love and forgiveness.' },
+      { id: 5, behavior: 'identity', zh: '我常经历神的爱与医治，触及我受伤、习惯或深层渴望之处。', en: 'I often experience God’s love and healing of any crippling hurts, habits, or hungerings.' },
+
+      { id: 6, behavior: 'holiness', zh: '我常常悔改，并积极寻求与神、与人的和好。', en: 'I often repent and make reconciliation with God and people.' },
+      { id: 7, behavior: 'holiness', zh: '我每天有意识地分别自己，作出荣耀神的选择。', en: 'I consecrate myself daily by making deliberate choices to pursue a path that glorifies God.' },
+      { id: 8, behavior: 'holiness', zh: '我有意识地培养并活出圣灵的果子。', en: 'I purposefully cultivate and exhibit the fruit of the Holy Spirit.' },
+      { id: 9, behavior: 'holiness', zh: '靠着神的恩典，我愿意除去生命中的不洁。', en: 'By God’s grace, I dedicate myself to rooting out the impurity of my life.' },
+      { id: 10, behavior: 'holiness', zh: '我常省察自己的言语和行为，免得得罪神。', en: 'I often examine my behaviors and words lest I sin against God.' },
+
+      { id: 11, behavior: 'habit', zh: '我规律操练与神独处，包括祷告、读经、默想等。', en: 'I practice a regular quiet time with God by prayer, reading Scripture, meditation, and so on.' },
+      { id: 12, behavior: 'habit', zh: '我已经发展出一些帮助我亲近神的具体操练。', en: 'I have developed some particular practices that lead me to feel close to God.' },
+      { id: 13, behavior: 'habit', zh: '我常在生活中留白，好让神更新我。', en: 'I often leave margin in life so that God can work on me and renew my life.' },
+      { id: 14, behavior: 'habit', zh: '我会安排每周、每月或每年的安息与休整来恢复灵魂。', en: 'I make plans for weekly, monthly, or annual sabbaths to restore my soul.' },
+      { id: 15, behavior: 'habit', zh: '我学习过不匆忙的生活，对妨碍亲近神的事说“不”。', en: 'I live an unhurried lifestyle by saying no to many things that hinder my time with God.' },
+
+      { id: 16, behavior: 'posture', zh: '我在所信与所行之间保持一致。', en: 'I am consistent with what I believe about God’s teaching and what I do.' },
+      { id: 17, behavior: 'posture', zh: '我通常能忠心完成主托付给我的事奉。', en: 'I usually can fulfill the ministry the Lord assigned me to accomplish.' },
+      { id: 18, behavior: 'posture', zh: '我习惯先顾念别人而不是自己。', en: 'I habitually put others first before myself.' },
+      { id: 19, behavior: 'posture', zh: '我会主动寻求弟兄姊妹给我建设性的提醒。', en: 'I seek constructive criticism from fellow believers.' },
+      { id: 20, behavior: 'posture', zh: '我学习放下自己的意思，让神掌权。', en: 'I learn to let go of my will and let God control.' },
+
+      { id: 21, behavior: 'calling', zh: '我常有从主而来的呼召感。', en: 'I always have a sense of calling from the Lord.' },
+      { id: 22, behavior: 'calling', zh: '我了解自己所处的发展阶段，也知道自己正朝哪里前行。', en: 'I am aware of my developmental stages and know where I am heading.' },
+      { id: 23, behavior: 'calling', zh: '我能从神主权的角度看待人、事件与环境。', en: 'I can see people, events, and circumstances from a sovereignty perspective.' },
+      { id: 24, behavior: 'calling', zh: '我习惯藉着寻求与分辨来明白神对我生命的旨意。', en: 'I habitually seek God’s will for my life through searching and discerning effort.' },
+      { id: 25, behavior: 'calling', zh: '我对圣灵的声音保持敏锐。', en: 'I am attentive to the voice of the Holy Spirit.' },
+
+      { id: 26, behavior: 'witnessing', zh: '我已经预备好分享自己的信主见证。', en: 'I am prepared to share my testimony.' },
+      { id: 27, behavior: 'witnessing', zh: '我规律为我所认识的未信者祷告。', en: 'I regularly pray for non-believers I know.' },
+      { id: 28, behavior: 'witnessing', zh: '我活出“show and tell”的生命：既有好行为，也分享好消息。', en: 'I live a life of show and tell, showing good deeds and sharing the Good News.' },
+      { id: 29, behavior: 'witnessing', zh: '我会刻意与邻居、同事建立友谊。', en: 'I intentionally make friends with my neighbors and fellow employees.' },
+      { id: 30, behavior: 'witnessing', zh: '我会常邀请人通过教会活动来“来看”耶稣。', en: 'I regularly invite people to come and see Jesus Christ through various church functions.' },
+
+      { id: 31, behavior: 'stewarding', zh: '我了解自己的属灵恩赐，并用这些恩赐服事人。', en: 'I understand my spiritual gifts and use those gifts to serve others.' },
+      { id: 32, behavior: 'stewarding', zh: '我对自己的技能、自然能力与个性有相对清楚的认识。', en: 'I have a sound knowledge of my learned skills, natural abilities, and personality.' },
+      { id: 33, behavior: 'stewarding', zh: '我知道自己在教会或其他生活领域中的服事热情所在。', en: 'I know what my passions are for serving in local churches or other spheres of life.' },
+      { id: 34, behavior: 'stewarding', zh: '我能较好地管理时间、金钱与才干，为神国使用。', en: 'I am good at managing my time, finance, and talents for Christ’s kingdom.' },
+      { id: 35, behavior: 'stewarding', zh: '我规律以恩赐投入教会服事。', en: 'I regularly contribute time to church ministries with my gifts.' },
+
+      { id: 36, behavior: 'roles', zh: '我乐意在信仰群体中承担责任。', en: 'I am eager to seek responsibilities in Christian faith community.' },
+      { id: 37, behavior: 'roles', zh: '我知道神如何借着我的个性与气质塑造我，为祂所用。', en: 'I know God has shaped my personality and temperament in a particular way for His purpose.' },
+      { id: 38, behavior: 'roles', zh: '我知道自己独特的贡献以及有效服事神国的方法。', en: 'I know my unique contribution and effective methods to serve in Christ’s kingdom.' },
+      { id: 39, behavior: 'roles', zh: '我会为承担领导与更大贡献而祷告。', en: 'I spend time praying for taking leadership roles to make greater contributions.' },
+      { id: 40, behavior: 'roles', zh: '在领导与责任上，我愿意冒风险，而不是安于现状。', en: 'I am willing to take more risk instead of complacency regarding my leadership role.' },
+
+      { id: 41, behavior: 'community', zh: '我在信仰群体中有深刻的归属感。', en: 'I have a deep sense of belonging in Christian faith community.' },
+      { id: 42, behavior: 'community', zh: '我愿意让其他基督徒在属灵成长上监督我。', en: 'I allow other Christians to hold me accountable for spiritual growth.' },
+      { id: 43, behavior: 'community', zh: '我会有意识地参与建立教会群体，不论大群体或小群体。', en: 'I am intentionally engaged in building Christian community, large or small.' },
+      { id: 44, behavior: 'community', zh: '我有基督徒朋友能彼此深入分享、共同成长。', en: 'I have Christian friends to deeply share with each other toward personal growth and maturity.' },
+      { id: 45, behavior: 'community', zh: '我在所属群体中常经历真实性与脆弱分享。', en: 'I often experience authenticity and vulnerability in the group I belong to.' },
+
+      { id: 46, behavior: 'empowering', zh: '我会帮助别人辨识服事恩赐，并参与事奉。', en: 'I help others identify ministry gifts and become involved in ministry.' },
+      { id: 47, behavior: 'empowering', zh: '我会帮助别人发现自己属灵成长的潜能。', en: 'I provide guidance to discover their potential for spiritual growth.' },
+      { id: 48, behavior: 'empowering', zh: '我会用圣经视角帮助别人面对挣扎与问题。', en: 'I offer a biblical perspective when helping others work through struggles and questions.' },
+      { id: 49, behavior: 'empowering', zh: '我正在学习更有效地牧养、陪伴并建立别人。', en: 'I gain skills needed to effectively nurture others toward Christlikeness and wholeness.' },
+      { id: 50, behavior: 'empowering', zh: '我通过教导、门训、辅导、陪伴等关系来使人作门徒。', en: 'I make disciples through teaching, mentoring, coaching, or other forms of relationships.' }
+    ];
+
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwnHBm72JzKHJjLro2q3kCHvc_xEAovoAQDuskLRGA8ErqYELiwZ_LyccvI3MLAwZUM/exec';
+
+    let userLanguageMode = 'auto';
+    let currentLang = 'en';
+    let currentIndex = 0;
+    let responses = {};
+    let radarChart = null;
+    let randomizedQuestions = [];
+
+    function $(id) { return document.getElementById(id); }
+
+    function detectPreferredLanguage() {
+      const navLang = (navigator.language || '').toLowerCase();
+      return navLang.startsWith('zh') ? 'zh' : 'en';
+    }
+
+    function effectiveLanguage() {
+      return userLanguageMode === 'auto' ? detectPreferredLanguage() : userLanguageMode;
+    }
+
+    function setLanguage(mode) {
+      userLanguageMode = mode;
+      currentLang = effectiveLanguage();
+      $('langAutoBtn').classList.toggle('active', mode === 'auto');
+      $('langZhBtn').classList.toggle('active', mode === 'zh');
+      $('langEnBtn').classList.toggle('active', mode === 'en');
+      applyTranslations();
+      renderScaleGuide();
+      if ($('quizSection').classList.contains('active')) renderQuestion();
+      if ($('resultSection').classList.contains('active')) renderResults();
+    }
+
+    function applyTranslations() {
+      currentLang = effectiveLanguage();
+      const t = translations[currentLang];
+      document.documentElement.lang = t.htmlLang;
+      $('titleMain').textContent = t.titleMain;
+      $('titleSub').textContent = t.titleSub;
+      $('orgLine').textContent = t.orgLine;
+      $('langAutoBtn').textContent = t.auto;
+      $('restartTopBtn').textContent = t.restart;
+      $('introHeading').textContent = t.introHeading;
+      $('introBody').textContent = t.introBody;
+      $('introNote').textContent = t.introNote;
+      $('labelName').textContent = t.labelName;
+      $('labelMode').textContent = t.labelMode;
+      $('labelGroupCode').textContent = t.labelGroupCode;
+      $('labelConsent').textContent = t.labelConsent;
+      $('labelNotes').textContent = t.labelNotes;
+      $('labelStructure').textContent = t.labelStructure;
+      $('structureText').textContent = t.structureText;
+      $('userName').placeholder = t.placeholderName;
+      $('groupCode').placeholder = t.placeholderGroup;
+      $('notes').placeholder = t.placeholderNotes;
+      $('startBtn').textContent = t.startBtn;
+      $('prevBtn').textContent = t.prevBtn;
+      $('nextBtn').textContent = t.nextBtn;
+      $('resultHeading').textContent = t.resultHeading;
+      $('dimensionTitle').textContent = t.dimensionTitle;
+      $('reflectiveTitle').textContent = t.reflectiveTitle;
+      $('responseTitle').textContent = t.responseTitle;
+      $('writtenTitle').textContent = t.writtenTitle;
+      $('printBtn').textContent = t.printBtn;
+      $('copyLinkBtn').textContent = t.copyLinkBtn;
+      $('restartBtn').textContent = t.restart;
+
+      [...$('assessmentMode').options].forEach(opt => opt.textContent = t.modes[opt.value]);
+      [...$('saveConsent').options].forEach(opt => opt.textContent = t.consent[opt.value]);
+
+      if (!$('shareBox').dataset.ready) $('shareBox').textContent = t.shareNoData;
+    }
+
+    function showSection(id) {
+      ['introSection', 'quizSection', 'resultSection'].forEach(sec => {
+        $(sec).classList.toggle('active', sec === id);
+      });
+    }
+
+    function shuffle(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function startAssessment() {
+      currentIndex = 0;
+      responses = {};
+      randomizedQuestions = shuffle(questions);
+      renderScaleGuide();
+      showSection('quizSection');
+      renderQuestion();
+    }
+
+    function renderScaleGuide() {
+      const t = translations[currentLang];
+      $('scaleGuide').innerHTML = t.scales.map(item => `<div>${item}</div>`).join('');
+    }
+
+    function renderQuestion() {
+      const q = randomizedQuestions[currentIndex];
+      const t = translations[currentLang];
+      const behavior = behaviorInfo[q.behavior];
+      $('progressLabel').textContent = t.progress(currentIndex + 1, randomizedQuestions.length);
+      $('progressCategory').textContent = currentLang === 'zh' ? '请根据目前真实状态作答' : 'Answer based on your current reality';
+      $('questionCategory').textContent = currentLang === 'zh' ? '随机题目' : 'Randomized Question';
+      $('questionText').textContent = q[currentLang];
+      $('progressFill').style.width = `${((currentIndex + 1) / randomizedQuestions.length) * 100}%`;
+      $('optionsBox').innerHTML = [1,2,3,4,5].map(num => {
+        const selected = responses[q.id] === num ? 'selected' : '';
+        return `<button class="option-btn ${selected}" onclick="selectAnswer(${num})">${num}</button>`;
+      }).join('');
+      $('prevBtn').disabled = currentIndex === 0;
+      $('nextBtn').textContent = currentIndex === questions.length - 1 ? t.finishBtn : t.nextBtn;
+    }
+
+    function selectAnswer(value) {
+      responses[randomizedQuestions[currentIndex].id] = value;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      const q = randomizedQuestions[currentIndex];
+      if (!responses[q.id]) {
+        alert(currentLang === 'zh' ? '请先选择一个分数。' : 'Please choose a score first.');
+        return;
+      }
+      if (currentIndex < randomizedQuestions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showSection('resultSection');
+        renderResults();
+      }
+    }
+
+    function computeBehaviorScores() {
+      const totals = {};
+      Object.keys(behaviorInfo).forEach(key => totals[key] = 0);
+      questions.forEach(q => totals[q.behavior] += Number(responses[q.id] || 0));
+      return totals;
+    }
+
+    function averageForTrack(scores, track) {
+      const keys = Object.keys(behaviorInfo).filter(key => behaviorInfo[key].track === track);
+      return keys.reduce((sum, key) => sum + scores[key], 0) / keys.length;
+    }
+
+    function scoreTag(score) {
+      const t = translations[currentLang];
+      return score >= 18 ? { text: t.tagStrong, warn: false } : { text: t.tagGrowth, warn: true };
+    }
+
+    function buildResultPayload(scores, strongest, weakest, beingAvg, doingAvg) {
+      return {
+        submittedAt: new Date().toISOString(),
+        name: $('userName').value.trim(),
+        mode: $('assessmentMode').value,
+        groupCode: $('groupCode').value.trim(),
+        saveConsent: $('saveConsent').value,
+        notes: $('notes').value.trim(),
+        language: currentLang,
+        languageMode: userLanguageMode,
+        questionCount: randomizedQuestions.length,
+        strongestBehaviorKey: strongest,
+        weakestBehaviorKey: weakest,
+        strongestBehaviorLabel: behaviorInfo[strongest][currentLang],
+        weakestBehaviorLabel: behaviorInfo[weakest][currentLang],
+        beingAverage: beingAvg,
+        doingAverage: doingAvg,
+        scores,
+        responses: randomizedQuestions.map(q => ({
+          id: q.id,
+          behaviorKey: q.behavior,
+          behaviorLabel: behaviorInfo[q.behavior][currentLang],
+          question: q[currentLang],
+          score: responses[q.id] || null
+        }))
+      };
+    }
+
+    function buildSharePayload(scores, strongest, weakest, beingAvg, doingAvg) {
+      return {
+        v: 2,
+        langMode: userLanguageMode,
+        lang: currentLang,
+        ts: new Date().toISOString(),
+        name: $('userName').value.trim(),
+        mode: $('assessmentMode').value,
+        groupCode: $('groupCode').value.trim(),
+        notes: $('notes').value.trim(),
+        strongestBehaviorKey: strongest,
+        weakestBehaviorKey: weakest,
+        beingAverage: beingAvg,
+        doingAverage: doingAvg,
+        scores
+      };
+    }
+
+    async function saveResultsToGoogleSheet(payload) {
+      // 正确判断是否已配置 Google Script URL
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes('PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE')) {
+        return { skipped: true };
+      }
+      try {
+        const response = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error('Network response was not ok');
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, error };
+      }
+    }
+
+    function renderResultsFromScores(scores, strongestKey, weakestKey, beingAvg, doingAvg, sharedMode = false) {
+      const t = translations[currentLang];
+      const labels = Object.keys(behaviorInfo).map(key => behaviorInfo[key][currentLang]);
+      const data = Object.keys(behaviorInfo).map(key => scores[key]);
+
+      if (radarChart) radarChart.destroy();
+      radarChart = new Chart($('radarChart'), {
+        type: 'radar',
+        data: {
+          labels,
+          datasets: [{
+            label: currentLang === 'zh' ? (sharedMode ? '分享结果' : '本次评估') : (sharedMode ? 'Shared Result' : 'Assessment'),
+            data,
+            fill: true,
+            backgroundColor: 'rgba(36, 74, 124, 0.16)',
+            borderColor: 'rgba(36, 74, 124, 0.95)',
+            pointBackgroundColor: 'rgba(36, 74, 124, 1)',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          scales: {
+            r: {
+              min: 0,
+              max: 25,
+              ticks: { stepSize: 5, backdropColor: 'transparent' }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      $('resultSummaryText').innerHTML = `${t.resultSummary(behaviorInfo[strongestKey][currentLang], behaviorInfo[weakestKey][currentLang], beingAvg, doingAvg)}<div class="footer-note tiny">${t.wheelHint}</div>`;
+
+      $('dimensionList').innerHTML = Object.keys(behaviorInfo).map(key => {
+        const score = scores[key];
+        const tag = scoreTag(score);
+        return `
+          <div class="dim-card">
+            <div class="score-row">
+              <span>${behaviorInfo[key][currentLang]}</span>
+              <span>${score}${t.scoreUnit}</span>
+            </div>
+            <div class="mini-bar"><div class="mini-fill" style="width:${(score / 25) * 100}%"></div></div>
+            <div class="pill ${tag.warn ? 'warn' : ''}">${tag.text}</div>
+          </div>`;
+      }).join('');
+
+      $('reflectiveQuestions').innerHTML = `<ol>${t.reflectionQs.map(q => `<li>${q}</li>`).join('')}</ol>`;
+      $('responseContent').innerHTML = t.responseTemplate(
+        behaviorInfo[weakestKey][currentLang],
+        behaviorInfo[strongestKey][currentLang],
+        behaviorInfo[weakestKey][currentLang === 'zh' ? 'helpZh' : 'helpEn'],
+        behaviorInfo[strongestKey][currentLang === 'zh' ? 'strengthZh' : 'strengthEn']
+      );
+    }
+
+    async function renderResults() {
+      const t = translations[currentLang];
+      const scores = computeBehaviorScores();
+      const sorted = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+      const strongestKey = sorted[0];
+      const weakestKey = sorted[sorted.length - 1];
+      const beingAvg = averageForTrack(scores, 'being');
+      const doingAvg = averageForTrack(scores, 'doing');
+      const payload = buildResultPayload(scores, strongestKey, weakestKey, beingAvg, doingAvg);
+      const sharePayload = buildSharePayload(scores, strongestKey, weakestKey, beingAvg, doingAvg);
+
+      renderResultsFromScores(scores, strongestKey, weakestKey, beingAvg, doingAvg, false);
+
+      const name = $('userName').value.trim();
+      const groupCode = $('groupCode').value.trim();
+      const mode = $('assessmentMode').value;
+      const notes = $('notes').value.trim();
+      const saveConsent = $('saveConsent').value;
+      $('writtenReflection').innerHTML = `
+        <p>${t.writtenIntro}</p>
+        ${name ? `<p><strong>${currentLang === 'zh' ? '姓名' : 'Name'}:</strong> ${name}</p>` : ''}
+        <p><strong>${currentLang === 'zh' ? '模式' : 'Mode'}:</strong> ${t.modes[mode]}</p>
+        ${groupCode ? `<p><strong>${currentLang === 'zh' ? '小组 / 课程' : 'Group / Course'}:</strong> ${groupCode}</p>` : ''}
+        <p><strong>${t.trackBeing}:</strong> ${beingAvg.toFixed(1)} / 25 &nbsp; | &nbsp; <strong>${t.trackDoing}:</strong> ${doingAvg.toFixed(1)} / 25</p>
+        <p><strong>${currentLang === 'zh' ? '最高维度' : 'Highest behavior'}:</strong> ${behaviorInfo[strongestKey][currentLang]} &nbsp; | &nbsp; <strong>${currentLang === 'zh' ? '最低维度' : 'Lowest behavior'}:</strong> ${behaviorInfo[weakestKey][currentLang]}</p>
+        ${notes ? `<p><strong>${currentLang === 'zh' ? '备注' : 'Notes'}:</strong> ${notes}</p>` : ''}
+        <p id="saveStatus">${currentLang === 'zh' ? '正在尝试保存结果……' : 'Attempting to save results...'}</p>
+        <p>${t.writtenClosing}</p>
+        <div class="footer-note tiny">${currentLang === 'zh' ? '本工具用于属灵反思、门训陪伴与教会跟进，不作为心理测评工具。' : 'This tool is for spiritual reflection, discipleship accompaniment, and church follow-up, not as a psychological instrument.'}</div>
+      `;
+
+      const shareEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(sharePayload))));
+      const shareUrl = `${window.location.origin}${window.location.pathname}#share=${shareEncoded}`;
+      window.__ACC_SHARE_URL = shareUrl;
+      $('shareBox').dataset.ready = '1';
+      $('shareBox').innerHTML = `${t.shareReady} <span class="inline-code">${shareUrl}</span><div class="tiny muted" style="margin-top:8px;">${t.shareHint}</div>`;
+
+      if (saveConsent === 'no') {
+        $('saveStatus').textContent = t.saveSkipped;
+      } else {
+        const result = await saveResultsToGoogleSheet(payload);
+        if (result.skipped) $('saveStatus').textContent = t.saveDisabled;
+        else if (result.ok) $('saveStatus').textContent = t.saveSuccess;
+        else $('saveStatus').textContent = t.saveFailed;
+      }
+    }
+
+    async function copyShareLink() {
+      const t = translations[currentLang];
+      if (!window.__ACC_SHARE_URL) return;
+      try {
+        await navigator.clipboard.writeText(window.__ACC_SHARE_URL);
+        alert(t.shareCopied);
+      } catch (e) {
+        prompt(currentLang === 'zh' ? '请复制下面链接：' : 'Please copy this link:', window.__ACC_SHARE_URL);
+      }
+    }
+
+    function loadSharedSnapshot() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#share=')) return false;
+      try {
+        const encoded = hash.replace('#share=', '');
+        const decoded = decodeURIComponent(escape(atob(encoded)));
+        const shared = JSON.parse(decoded);
+        userLanguageMode = shared.langMode || shared.lang || 'auto';
+        currentLang = effectiveLanguage();
+        $('langAutoBtn').classList.toggle('active', userLanguageMode === 'auto');
+        $('langZhBtn').classList.toggle('active', userLanguageMode === 'zh');
+        $('langEnBtn').classList.toggle('active', userLanguageMode === 'en');
+        applyTranslations();
+        showSection('resultSection');
+
+        $('userName').value = shared.name || '';
+        $('assessmentMode').value = shared.mode || 'personal';
+        $('groupCode').value = shared.groupCode || '';
+        $('notes').value = shared.notes || '';
+
+        const scores = shared.scores || {};
+        const strongestKey = shared.strongestBehaviorKey || Object.keys(scores).sort((a,b) => scores[b] - scores[a])[0];
+        const weakestKey = shared.weakestBehaviorKey || Object.keys(scores).sort((a,b) => scores[a] - scores[b])[0];
+        const beingAvg = shared.beingAverage || averageForTrack(scores, 'being');
+        const doingAvg = shared.doingAverage || averageForTrack(scores, 'doing');
+
+        renderResultsFromScores(scores, strongestKey, weakestKey, beingAvg, doingAvg, true);
+        $('writtenReflection').innerHTML = `<p>${translations[currentLang].viewingShared}</p>`;
+        $('shareBox').dataset.ready = '1';
+        $('shareBox').innerHTML = `<strong>${translations[currentLang].sharedMode}</strong><div class="tiny muted" style="margin-top:8px;">${translations[currentLang].sharedHint}</div>`;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function restartAssessment() {
+      responses = {};
+      currentIndex = 0;
+      randomizedQuestions = [];
+      window.__ACC_SHARE_URL = '';
+      if (radarChart) { radarChart.destroy(); radarChart = null; }
+      $('shareBox').dataset.ready = '';
+      $('shareBox').textContent = translations[currentLang].shareNoData;
+      showSection('introSection');
+      if (window.location.hash.startsWith('#share=')) history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    applyTranslations();
+    setLanguage('auto');
+    renderScaleGuide();
+    randomizedQuestions = shuffle(questions);
+    $('shareBox').textContent = translations[currentLang].shareNoData;
+    loadSharedSnapshot();
+  </script>
+</body>
+</html>
